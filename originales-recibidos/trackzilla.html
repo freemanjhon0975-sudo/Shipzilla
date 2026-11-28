@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trackzilla – Rastrea tu paquete | Shipzilla</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tz-wrap{max-width:640px;margin:0 auto}
+.tz-search{display:flex;gap:10px;flex-wrap:wrap}
+.tz-search input{flex:1;min-width:200px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line,#e2dccd);font:500 15px var(--font-mono,'Space Mono',monospace)}
+.tz-now{display:flex;gap:14px;align-items:flex-start}
+.tz-now i{font-size:26px;color:var(--amber,#f5b82e);margin-top:4px}
+.tz-now h3{margin:0 0 4px}
+.tz-meta{font-size:13px;color:#6b6558}
+.tz-steps{list-style:none;margin:20px 0 0;padding:0}
+.tz-step{display:flex;gap:14px;position:relative;padding-bottom:20px}
+.tz-step:not(:last-child)::before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:var(--line,#e2dccd)}
+.tz-step.done:not(:last-child)::before{background:var(--amber,#f5b82e)}
+.tz-dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line,#ccc);background:#fff;flex:none;display:grid;place-items:center;font-size:11px;color:#3a2a05}
+.tz-step.done .tz-dot{background:var(--amber,#f5b82e);border-color:var(--amber,#f5b82e)}
+.tz-step.now .tz-dot{border-color:var(--amber,#f5b82e);box-shadow:0 0 0 4px rgba(245,184,46,.3)}
+.tz-step.pending{opacity:.5}
+.tz-step b{display:block;font-size:15px}
+.tz-step.now b{font-size:16px}
+@media (prefers-reduced-motion:no-preference){.tz-step.now .tz-dot{transition:box-shadow .3s}}
+</style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <span class="claw-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 21 C6.5 15,8 10.5,5.5 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M13 22 C13.8 15,14.3 8.5,12 1.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M21.5 21 C19 15,17.5 10.5,20 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Track<span class="rex">zilla</span>
+    </a>
+    <nav class="main-nav"><a href="index.html">Inicio</a></nav>
+  </div>
+</header>
+
+<section style="background:var(--sand); min-height:calc(100vh - 70px); padding:40px 0;">
+  <div class="container">
+    <div class="tz-wrap">
+      <div class="dash-card">
+        <div class="dash-card-head"><h3>¿Dónde está mi paquete?</h3></div>
+        <form id="tzForm" class="tz-search">
+          <input type="text" id="tzCodigo" placeholder="Ej. SZ-2026-0201" autocomplete="off" required aria-label="Código de tracking Shipzilla">
+          <button type="submit" class="btn btn-primary" id="tzBtn">Rastrear</button>
+        </form>
+        <p class="auth-error" id="tzError" role="alert"></p>
+      </div>
+      <div id="tzResultado"></div>
+    </div>
+  </div>
+</section>
+
+<script src="api.js"></script>
+<script>
+const ETAPAS = ['Recibido en bodega Miami', 'Verificado y clasificado', 'En tránsito a Panamá', 'En proceso aduanero', 'Listo para retiro en sucursal', 'Entregado al cliente'];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtFechaHora = d => d ? new Date(d).toLocaleString('es-PA', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const fmtDia = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('es-PA', { dateStyle: 'long' }) : 'Por confirmar';
+
+const form = document.getElementById('tzForm');
+const inputCodigo = document.getElementById('tzCodigo');
+const btn = document.getElementById('tzBtn');
+const errorEl = document.getElementById('tzError');
+const resEl = document.getElementById('tzResultado');
+
+async function rastrear(codigo){
+  errorEl.textContent = '';
+  resEl.innerHTML = '';
+  codigo = codigo.trim().toUpperCase();
+  if(!codigo) return;
+
+  btn.disabled = true; btn.textContent = 'Buscando...';
+  let data = null, error = null;
+  try { data = await api.get('/api/track/' + encodeURIComponent(codigo)); }
+  catch (e) { if (e.status !== 404) error = e; }
+  btn.disabled = false; btn.textContent = 'Rastrear';
+
+  if(error){
+    errorEl.textContent = error.status === 429 ? error.message : (error.status === 0 ? error.message : 'No pudimos consultar el paquete. Intenta de nuevo en unos minutos.');
+    console.error(error); return;
+  }
+  if(!data){ errorEl.textContent = 'No encontramos un paquete con el código ' + codigo + '. Revisa que esté bien escrito.'; return; }
+
+  history.replaceState(null, '', '?codigo=' + encodeURIComponent(codigo));
+  pintar(data);
+}
+
+function pintar(p){
+  const etapa = p.etapa_actual || 1;
+  const eventos = p.eventos || [];
+  const entregado = etapa >= ETAPAS.length;
+
+  const pasos = ETAPAS.map((nombre, i) => {
+    const n = i + 1;
+    const ev = [...eventos].reverse().find(e => e.etapa === n);
+    const estado = n < etapa ? 'done' : n === etapa ? 'now' : 'pending';
+    const detalle = ev
+      ? `<span class="tz-meta">${esc(fmtFechaHora(ev.created_at))}${ev.ubicacion ? ' · ' + esc(ev.ubicacion) : ''}</span>`
+      : '';
+    return `<li class="tz-step ${estado}">
+      <span class="tz-dot">${n < etapa ? '<i class="fa-solid fa-check"></i>' : ''}</span>
+      <div><b>${esc(nombre)}</b>${detalle}</div>
+    </li>`;
+  }).join('');
+
+  resEl.innerHTML = `
+    <div class="dash-card">
+      <div class="tz-now">
+        <i class="fa-solid ${entregado ? 'fa-circle-check' : 'fa-location-dot'}"></i>
+        <div>
+          <h3>${esc(ETAPAS[etapa - 1])}</h3>
+          <div class="tz-meta">Ubicación actual: <b>${esc(p.ubicacion_actual) || 'Sin actualizar'}</b></div>
+          <div class="tz-meta">${entregado ? 'Paquete entregado' : 'Entrega estimada: <b>' + esc(fmtDia(p.fecha_estimada)) + '</b>'}</div>
+          ${p.sucursal ? `<div class="tz-meta">Sucursal de retiro: <b>${esc(p.sucursal)}</b></div>` : ''}
+          <div class="tz-meta">Código: <span style="font-family:var(--font-mono)">${esc(p.tracking_code)}</span>${p.updated_at ? ' · Actualizado ' + esc(fmtFechaHora(p.updated_at)) : ''}</div>
+        </div>
+      </div>
+      <ol class="tz-steps">${pasos}</ol>
+    </div>`;
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); rastrear(inputCodigo.value); });
+
+const codigoURL = new URLSearchParams(location.search).get('codigo');
+if(codigoURL){ inputCodigo.value = codigoURL; rastrear(codigoURL); }
+</script>
+</body>
+</html>

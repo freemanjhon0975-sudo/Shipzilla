@@ -1,0 +1,8 @@
+:root{--bg:#f4f5f7;--fg:#1d2330;--mut:#6b7385;--pri:#0f6e5a;--err:#b42318;--card:#fff;--bd:#e3e6ec}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:960px;margin:40px auto;padding:0 16px}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:24px;margin-bottom:16px}
+input,select,textarea,button{font:inherit;padding:9px 11px;border:1px solid var(--bd);border-radius:7px;width:100%;margin:4px 0 10px}
+button{background:var(--pri);color:#fff;border:0;cursor:pointer;width:auto}button.sec{background:#e9ecf1;color:var(--fg)}
+.msg{padding:8px 12px;border-radius:7px;background:#e8f5ef}.msg.err{background:#fdecea;color:var(--err)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.tabs button{margin-right:6px}.hide{display:none}.mut{color:var(--mut)}.etapas{display:flex;gap:4px}.etapas i{flex:1;height:6px;background:var(--bd);border-radius:3px}.etapas i.on{background:var(--pri)}

@@ -1,0 +1,9 @@
+services:
+  shipzilla-web:
+    build: .
+    container_name: shipzilla-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

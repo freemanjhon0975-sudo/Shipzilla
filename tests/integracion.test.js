@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+import { configValida, permisosValidos, ESTADOS } from '../src/validacion.js';
+const context = {window:{}}; vm.createContext(context);
+vm.runInContext(fs.readFileSync('public/calculadora.js','utf8'),context);
+const calc=context.window.calcularFlete;
+test('aéreo conserva redondeo hacia arriba y tarifa 2.95',()=>assert.equal(calc({modo:'aereo',pesoLb:1.2,valorFOB:0}).flete,5.90));
+test('aéreo no cobra impuesto hasta 400',()=>assert.equal(calc({modo:'aereo',pesoLb:1,valorFOB:400}).itbms,0));
+test('aéreo cobra 7% solo sobre excedente de 400',()=>assert.equal(calc({modo:'aereo',pesoLb:1,valorFOB:500}).itbms,7));
+test('marítimo usa divisor 1728 y tarifa 8.75',()=>assert.equal(calc({modo:'maritimo',largo:12,ancho:12,alto:12,valorFOB:0}).flete,8.75));
+test('marítimo no cobra impuesto hasta 2000',()=>assert.equal(calc({modo:'maritimo',largo:12,ancho:12,alto:12,valorFOB:2000}).itbms,0));
+test('marítimo cobra 7% solo sobre excedente de 2000',()=>assert.equal(calc({modo:'maritimo',largo:12,ancho:12,alto:12,valorFOB:2100}).itbms,7));
+test('permisos admiten calculadora y rechazan módulos desconocidos',()=>{assert.equal(permisosValidos(['calculadora','paquetes']),true);assert.equal(permisosValidos(['admin']),false)});
+test('incidencias conservan estados del archivo recibido',()=>{assert.equal(ESTADOS.includes('en_proceso'),true);assert.equal(ESTADOS.includes('resuelta'),true);assert.equal(ESTADOS.includes('inventado'),false)});
+test('config rechaza divisor nulo',()=>assert.equal(configValida({aereo:{tarifaPorLibra:2.95,libraMinima:1,umbralImpuestos:400},maritimo:{tarifaPorPieCubico:8.75,pieCubicoMinimo:1,divisorPieCubico:0,umbralImpuestos:2000},itbmsPorcentaje:.07}),false));

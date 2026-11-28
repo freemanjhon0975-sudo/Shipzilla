@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi casillero | Shipzilla Panamá</title>
+  <meta name="description" content="Consulta tus paquetes y envía incidencias desde tu casillero de Shipzilla Panamá.">
+  <meta property="og:title" content="Mi casillero | Shipzilla Panamá">
+  <meta property="og:description" content="Tu casillero, paquetes e incidencias en Shipzilla Panamá.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Layout (mirrors admin.html) ───────────────────────── */
+    .adm{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 66px);}
+    .side{background:var(--navy-deep);padding:22px 14px;position:sticky;top:66px;align-self:start;height:calc(100vh - 66px);overflow-y:auto;}
+    .side h6{color:#7f9ab4;font:700 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;margin:0 10px 12px;}
+    .side button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:#cfe0ef;padding:11px 12px;border-radius:10px;font-weight:600;font-size:14px;text-align:left;margin-bottom:4px;}
+    .side button i{width:18px;text-align:center;color:var(--amber);}
+    .side button:hover:not(.on){background:rgba(255,255,255,.08);}
+    .side button.on{background:var(--blue);color:#fff;}
+    .side button.on i{color:#fff;}
+    .work{padding:28px 30px 60px;min-width:0;}
+    .work-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+    .work-title h1{font-size:26px;}
+    .work-title small{color:var(--ink-soft);font-size:13.5px;}
+
+    /* ── Stats ─────────────────────────────────────────────── */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px;}
+    .stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:14px 18px;display:none;}
+    .stat.show{display:block;}
+    .stat.amber{border-top-color:var(--amber);}
+    .stat.green{border-top-color:#1f9d55;}
+    .stat b{display:block;font:700 28px var(--font-display);color:var(--navy-deep);}
+    .stat span{font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+
+    /* ── Panels ─────────────────────────────────────────────── */
+    .panel{display:none;}
+    .panel.on{display:block;}
+    .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px;box-shadow:0 4px 14px rgba(11,31,63,.05);}
+    .box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+    .box-head h3{font-size:17px;}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;}
+
+    /* ── Package cards ───────────────────────────────────────── */
+    .paq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;}
+    .paq-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(11,31,63,.04);display:flex;flex-direction:column;gap:8px;transition:box-shadow .2s,transform .2s;}
+    .paq-card:hover{box-shadow:0 6px 20px rgba(11,31,63,.1);transform:translateY(-2px);}
+    .paq-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+    .paq-card-head strong{font:700 15px var(--font-mono);color:var(--navy-deep);}
+    .estado-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--blue);color:#fff;}
+    .estado-pill.entregado{background:#1f9d55;}
+    .estado-pill.incidencia{background:var(--amber);color:#3a2a05;}
+    .paq-card p{font-size:13.5px;color:var(--ink-soft);}
+    .paq-card p strong{color:var(--navy-deep);font-weight:600;}
+    .paq-card time{font:400 12px var(--font-mono);color:var(--ink-soft);}
+    .paq-card a{font-size:13px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:5px;margin-top:4px;}
+    .paq-card a:hover{color:var(--navy-deep);}
+    .bar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;}
+    .bar i{display:block;height:100%;background:var(--blue);border-radius:99px;}
+    .bar.fin i{background:#1f9d55;}
+
+    /* ── Incident form ───────────────────────────────────────── */
+    .cliente-form{display:grid;gap:14px;max-width:620px;}
+    .cliente-form .field{margin:0;}
+    .cliente-form .field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px;color:var(--navy-deep);}
+    .cliente-form input,.cliente-form textarea{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;font-size:13.5px;transition:border-color .2s;}
+    .cliente-form input:focus,.cliente-form textarea:focus{outline:none;border-color:var(--blue);}
+    .cliente-form textarea{resize:vertical;min-height:120px;}
+    .cliente-form .btn{justify-self:start;}
+    .cliente-msg{margin:4px 0;font-size:13px;color:var(--ink-soft);}
+    .cliente-msg.err{color:var(--err);}
+    .cliente-msg.ok{color:#1f9d55;}
+
+    /* ── Misc ────────────────────────────────────────────────── */
+    .code{font-family:var(--font-mono);font-size:12.5px;}
+    .btn-s{padding:8px 14px;font-size:12.5px;}
+    .empty{padding:28px;text-align:center;color:var(--ink-soft);font-size:14px;}
+    .hint{color:var(--ink-soft);font-size:13px;}
+    .casillero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--navy-deep);color:#fff;padding:6px 16px;border-radius:999px;font:600 14px var(--font-mono);letter-spacing:.06em;}
+    .casillero-badge i{color:var(--amber);}
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media(max-width:820px){
+      .adm{grid-template-columns:1fr;}
+      .side{position:static;height:auto;display:flex;overflow-x:auto;gap:6px;padding:10px;}
+      .side h6{display:none;}
+      .side button{width:auto;white-space:nowrap;margin:0;}
+      .work{padding:18px 14px 50px;}
+    }
+  </style>
+  <link rel="stylesheet" href="panel-integrado.css">
+</head>
+<body>
+
+<!-- ══ HEADER (identical structure to admin.html) ══════════════ -->
+<header class="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <span class="claw-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 21 C6.5 15,8 10.5,5.5 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M13 22 C13.8 15,14.3 8.5,12 1.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M21.5 21 C19 15,17.5 10.5,20 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Ship<span class="rex">zilla</span>
+      <span style="font-size:12px;background:#e0f0ff;color:#0b5ed7;padding:3px 9px;border-radius:999px;margin-left:8px;">Mi cuenta</span>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <span id="navSaludo" style="font-weight:600;color:var(--navy-deep);padding:9px 12px;"></span>
+      <a href="trackzilla.html"><i class="fa-solid fa-magnifying-glass" style="margin-right:5px;"></i>Rastrear</a>
+      <a href="index.html">Inicio</a>
+      <button class="btn btn-ghost" id="salir" type="button" hidden>Cerrar sesión</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ BODY LAYOUT ══════════════════════════════════════════════ -->
+<div class="adm">
+
+  <!-- Sidebar navigation -->
+  <aside class="side" id="sidebar">
+    <h6>Mi panel</h6>
+    <button type="button" data-sec="paquetes" class="on"><i class="fa-solid fa-box"></i>Mis paquetes</button>
+    <button type="button" data-sec="incidencias"><i class="fa-solid fa-triangle-exclamation"></i>Reportar problema</button>
+    <button type="button" data-sec="perfil"><i class="fa-solid fa-user-circle"></i>Mi perfil</button>
+  </aside>
+
+  <!-- Main work area -->
+  <main class="work">
+
+    <div class="work-title">
+      <h1 id="tituloSec">Mis paquetes</h1>
+      <small id="subtituloSec"></small>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stats">
+      <div class="stat show" id="stPaq"><b id="stPaqNum">—</b><span>Paquetes activos</span></div>
+      <div class="stat amber show" id="stEnc"><b id="stEncNum">—</b><span>En camino</span></div>
+      <div class="stat green show" id="stEnt"><b id="stEntNum">—</b><span>Entregados</span></div>
+    </div>
+
+    <!-- Session / access messages -->
+    <div id="acceso-bloque" hidden>
+      <div class="box" style="text-align:center;padding:36px;">
+        <i class="fa-solid fa-lock" style="font-size:2rem;color:var(--ink-soft);margin-bottom:14px;display:block;"></i>
+        <p id="acceso-msg" class="cliente-msg" role="alert"></p>
+        <a class="btn btn-primary" id="ingresar" href="index.html#login" style="margin-top:14px;" hidden>Iniciar sesión</a>
+      </div>
+    </div>
+
+    <!-- Visible once session is confirmed -->
+    <div id="contenido" hidden>
+
+      <!-- ── PAQUETES panel ───────────────────────────────── -->
+      <section class="panel on" id="sec-paquetes" style="padding:0;">
+        <div class="box">
+          <div class="box-head">
+            <h3>Mis paquetes</h3>
+            <div class="tools">
+              <button class="btn btn-s" id="actualizar" type="button"><i class="fa-solid fa-rotate-right"></i> Actualizar</button>
+            </div>
+          </div>
+          <p id="paquetes-msg" class="cliente-msg" role="status" hidden></p>
+          <div id="paquetes" class="paq-grid"></div>
+        </div>
+      </section>
+
+      <!-- ── INCIDENCIAS panel ────────────────────────────── -->
+      <section class="panel" id="sec-incidencias" style="padding:0;">
+        <div class="box">
+          <div class="box-head">
+            <h3>Reportar un problema</h3>
+          </div>
+          <p class="hint" style="margin-bottom:16px;">¿Algo salió mal con un paquete? Cuéntanos y nuestro equipo te responderá lo antes posible.</p>
+          <form id="incidencia" class="cliente-form" novalidate>
+            <div class="field">
+              <label for="asunto">Asunto</label>
+              <input id="asunto" name="asunto" required maxlength="200" autocomplete="off" placeholder="Ej. Mi paquete no llegó">
+            </div>
+            <div class="field">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" required maxlength="5000" rows="5" placeholder="Describe el problema con el mayor detalle posible…"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" id="btnEnviarInc">Enviar reporte</button>
+            <p id="incidencia-msg" class="cliente-msg" role="status" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── PERFIL panel ─────────────────────────────────── -->
+      <section class="panel" id="sec-perfil" style="padding:0;">
+        <div class="box">
+          <div class="box-head"><h3>Mi información</h3></div>
+          <div style="display:flex;flex-direction:column;gap:14px;max-width:480px;">
+            <div>
+              <p class="hint">Nombre</p>
+              <p id="perfilNombre" style="font-weight:600;font-size:15px;color:var(--navy-deep);">—</p>
+            </div>
+            <div>
+              <p class="hint">Correo</p>
+              <p id="perfilCorreo" style="font-weight:600;font-size:15px;color:var(--navy-deep);">—</p>
+            </div>
+            <div>
+              <p class="hint">Casillero</p>
+              <span class="casillero-badge" id="perfilCasillero"><i class="fa-solid fa-box"></i>—</span>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-head"><h3>Dirección de retiro en Miami</h3></div>
+          <div style="background:var(--light);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:4px;font-size:14px;" id="perfilDir">
+            <small style="color:var(--ink-soft);">Casillero a nombre de</small>
+            <strong id="perfilDirNombre" style="font-size:15px;">—</strong>
+            <b>1970 NW 82 Ave</b>
+            <span>Miami, Florida 33126-1049</span>
+            <span>Tel. 305-597-8913</span>
+            <span style="margin-top:6px;color:var(--blue);font:700 13px var(--font-mono);">Código: <b id="perfilDirCod">—</b></span>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /#contenido -->
+
+  </main>
+</div>
+
+<script type="module" src="cliente.js"></script>
+<script>
+  // ── Sidebar navigation (mirrors admin.html pattern) ──────────
+  document.querySelectorAll('.side button[data-sec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.side button[data-sec]').forEach(b => b.classList.remove('on'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+      btn.classList.add('on');
+      const sec = document.getElementById('sec-' + btn.dataset.sec);
+      if (sec) sec.classList.add('on');
+      const labels = { paquetes:'Mis paquetes', incidencias:'Reportar problema', perfil:'Mi perfil' };
+      document.getElementById('tituloSec').textContent = labels[btn.dataset.sec] || '';
+    });
+  });
+
+  // ── Stat helpers (called from cliente.js via window) ─────────
+  window.setStats = function(total, enCamino, entregados) {
+    document.getElementById('stPaqNum').textContent = total ?? '—';
+    document.getElementById('stEncNum').textContent = enCamino ?? '—';
+    document.getElementById('stEntNum').textContent = entregados ?? '—';
+  };
+
+  // ── Populate profile panel after session loads ───────────────
+  window.setPerfilUsuario = function(u) {
+    const nombre = u.nombre_completo || u.email || '—';
+    document.getElementById('navSaludo').textContent = 'Hola, ' + (u.nombre_completo ? u.nombre_completo.split(' ')[0] : u.email);
+    document.getElementById('perfilNombre').textContent = nombre;
+    document.getElementById('perfilCorreo').textContent = u.email || '—';
+    document.getElementById('perfilCasillero').innerHTML = '<i class="fa-solid fa-box"></i>' + (u.casillero || 'No asignado');
+    document.getElementById('perfilDirNombre').textContent = nombre;
+    document.getElementById('perfilDirCod').textContent = u.casillero || '—';
+  };
+</script>
+</body>
+</html>

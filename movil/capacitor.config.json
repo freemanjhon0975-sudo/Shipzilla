@@ -1,0 +1,9 @@
+{
+  "appId": "com.shipzilla.app",
+  "appName": "Shipzilla",
+  "webDir": "www",
+  "server": {
+    "url": "http://192.168.56.1:8080",
+    "cleartext": true
+  }
+}

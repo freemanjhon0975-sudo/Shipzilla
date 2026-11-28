@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mi jornada | Shipzilla</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .wrap{max-width:1100px; margin:0 auto; padding:26px 22px 70px;}
+  .hola{background:linear-gradient(135deg,var(--navy-deep),var(--blue-dark)); color:#fff; border-radius:18px; padding:22px 26px; margin-bottom:22px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;}
+  .hola h1{color:#fff; font-size:22px;}
+  .hola p{color:#cfe0ef; font-size:13.5px; margin-top:4px;}
+  .chips{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700;}
+
+  .seg{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+  .seg button{background:#fff; border:1.5px solid var(--line); color:var(--navy-deep); padding:10px 18px; border-radius:12px; font-weight:700; font-size:14px; display:flex; gap:8px; align-items:center;}
+  .seg button.on{background:var(--amber); border-color:var(--amber); color:#3a2a05;}
+  .seg .n{background:var(--navy-deep); color:#fff; border-radius:99px; font-size:11px; padding:1px 8px;}
+
+  .vista{display:none;}
+  .vista.on{display:block;}
+  .caja{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:20px; box-shadow:0 4px 14px rgba(11,31,63,.05);}
+  .barra{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;}
+  .barra input,.barra select{padding:11px 14px; border-radius:10px; border:1.5px solid var(--line); font-size:14px; font-family:var(--font-body); background:#fff; flex:1; min-width:180px;}
+
+  details.reg{margin-bottom:20px;}
+  details.reg summary{cursor:pointer; list-style:none; background:var(--navy-deep); color:#fff; padding:12px 20px; border-radius:12px; font-weight:700; display:inline-flex; gap:8px; align-items:center;}
+  details.reg[open] summary{margin-bottom:14px;}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px;}
+  .tarj{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px;}
+  .tarj .trk{font-family:var(--font-mono); font-weight:700; font-size:14px; color:var(--navy-deep);}
+  .tarj .quien{font-size:13px; color:var(--ink-soft);}
+  .tarj .desc{font-size:13.5px;}
+  .pasos{display:flex; gap:5px;}
+  .pasos i{flex:1; height:7px; border-radius:99px; background:var(--line);}
+  .pasos i.ok{background:var(--blue);}
+  .pasos i.now{background:var(--amber);}
+  .estado{font-size:12.5px; font-weight:700; color:var(--blue-dark);}
+  .fin-tag{font-size:12.5px; font-weight:700; color:#1f7a45; background:#e6f6ec; padding:7px 12px; border-radius:10px; text-align:center;}
+  .tarj details summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--navy-deep);}
+  .tarj details .field{margin:10px 0 0;}
+  .tarj details .field input,.tarj details .field select{padding:9px 10px; font-size:13.5px;}
+  .mini{padding:10px 14px; font-size:13px;}
+
+  .inc{background:#fff; border:1px solid var(--line); border-left:5px solid var(--amber); border-radius:14px; padding:16px 18px; margin-bottom:14px;}
+  .inc.en_proceso{border-left-color:var(--blue);}
+  .inc.resuelta{border-left-color:#1f9d55; opacity:.8;}
+  .inc h4{font-size:15px;}
+  .inc small{color:var(--ink-soft);}
+  .inc p{margin:8px 0 12px; font-size:14px;}
+  .est-btns{display:flex; gap:8px; flex-wrap:wrap;}
+  .est-btns button{border:1.5px solid var(--line); background:#fff; border-radius:99px; padding:7px 14px; font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+  .est-btns button.on{background:var(--navy-deep); border-color:var(--navy-deep); color:#fff;}
+  .vacio{text-align:center; color:var(--ink-soft); padding:30px 10px; font-size:14px;}
+  @media(max-width:600px){ .wrap{padding:16px 12px 60px;} .hola{padding:18px;} }
+</style>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <span class="claw-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 21 C6.5 15,8 10.5,5.5 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M13 22 C13.8 15,14.3 8.5,12 1.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M21.5 21 C19 15,17.5 10.5,20 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Ship<span class="rex">zilla</span>
+      <span style="font-size:12px; background:var(--blue); color:#fff; padding:3px 9px; border-radius:999px; margin-left:8px;">Empleado</span>
+    </a>
+    <nav class="main-nav">
+      <button class="btn btn-ghost" id="btnSalir" type="button">Cerrar sesión</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hola">
+    <div>
+      <h1 id="saludo">Hola</h1>
+      <p>Esto es lo que tienes asignado hoy en Shipzilla.</p>
+    </div>
+    <div class="chips" id="chipsPermisos"></div>
+  </div>
+
+  <div class="seg" id="pestanas">
+    <button type="button" data-vista="paquetes"    data-modulo="envios"><i class="fa-solid fa-box"></i>Paquetes <span class="n" id="nPaq">0</span></button>
+    <button type="button" data-vista="incidencias" data-modulo="pedidos"><i class="fa-solid fa-triangle-exclamation"></i>Incidencias <span class="n" id="nInc">0</span></button>
+    <button type="button" data-vista="calculadora" data-modulo="calculadora"><i class="fa-solid fa-calculator"></i>Calculadora</button>
+  </div>
+
+  <div class="caja vista" id="sinPermisos"><p class="vacio">Todavía no tienes módulos asignados. Pídele a un administrador que te dé acceso.</p></div>
+
+  <!-- PAQUETES -->
+  <section class="vista" id="v-paquetes" style="padding:0;">
+    <details class="reg">
+      <summary><i class="fa-solid fa-plus"></i> Registrar paquete que acaba de llegar</summary>
+      <div class="caja">
+        <div class="row-2">
+          <div class="field"><label for="rCas">Código de casillero del cliente</label><input type="text" id="rCas" placeholder="Ej. SZ-A1B2C3"></div>
+          <div class="field"><label for="rTrk">Tracking Shipzilla</label><input type="text" id="rTrk" placeholder="Ej. SZ-2026-0201"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="rDes">Descripción</label><input type="text" id="rDes" placeholder="Ej. Audífonos inalámbricos"></div>
+          <div class="field"><label for="rTie">Tienda</label><input type="text" id="rTie" placeholder="Ej. Amazon"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="rPes">Peso (lb)</label><input type="number" step="0.1" min="0" id="rPes" placeholder="Ej. 2.5"></div>
+          <div class="field"><label for="rFec">Fecha estimada de entrega</label><input type="date" id="rFec"></div>
+        </div>
+        <button class="btn btn-primary" id="btnRegistrar" type="button">Registrar</button>
+        <p class="auth-error" id="rErr"></p>
+        <p class="auth-ok" id="rOk"></p>
+      </div>
+    </details>
+
+    <div class="barra">
+      <input type="search" id="buscar" placeholder="Buscar por cliente, casillero, tracking o tienda">
+      <select id="filtroEtapa"><option value="0">Todas las etapas</option><option value="-1">Pendientes de entrega</option></select>
+    </div>
+    <div class="cards" id="tarjetas"></div>
+  </section>
+
+  <!-- INCIDENCIAS -->
+  <section class="vista" id="v-incidencias" style="padding:0;">
+    <div class="barra">
+      <select id="filtroInc">
+        <option value="">Todas</option>
+        <option value="abierta">Abiertas</option>
+        <option value="en_proceso">En proceso</option>
+        <option value="resuelta">Resueltas</option>
+      </select>
+    </div>
+    <div id="listaInc"></div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="vista" id="v-calculadora" style="padding:0;">
+    <div id="calcCont"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="auth-guard.js"></script>
+<script src="calculadora.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  const ETAPAS = ['Recibido en bodega Miami', 'Verificado y clasificado', 'En tránsito a Panamá', 'En proceso aduanero', 'Listo para retiro en sucursal', 'Entregado al cliente'];
+  const ESTADOS = [['abierta', 'Abierta'], ['en_proceso', 'En proceso'], ['resuelta', 'Resuelta']];
+  const NOMBRES_PERMISO = { envios: 'Envíos', pedidos: 'Pedidos', calculadora: 'Calculadora', clientes: 'Clientes' };
+
+  const $ = (id) => document.getElementById(id);
+  const h = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const auth = window.ShipzillaAuth;
+  const db = supabaseClient;
+
+  const datos = { yo: null, paquetes: [], incidencias: [] };
+
+  function mostrar(vista) {
+    document.querySelectorAll('#pestanas button').forEach(b => b.classList.toggle('on', b.dataset.vista === vista));
+    ['paquetes', 'incidencias', 'calculadora'].forEach(v => $('v-' + v).classList.toggle('on', v === vista));
+  }
+
+  /* ---------- Paquetes ---------- */
+  async function cargarPaquetes() {
+    const { data, error } = await db.from('paquetes')
+      .select('*, casilleros(codigo, sucursal, profiles(nombre_completo))')
+      .order('created_at', { ascending: false });
+    if (error) { console.error(error); return; }
+    datos.paquetes = data || [];
+    $('nPaq').textContent = datos.paquetes.filter(p => (p.etapa_actual || 1) < ETAPAS.length).length;
+    dibujarPaquetes();
+  }
+
+  function dibujarPaquetes() {
+    const q = $('buscar').value.trim().toLowerCase();
+    const f = parseInt($('filtroEtapa').value, 10);
+    const lista = datos.paquetes.filter(p => {
+      const et = p.etapa_actual || 1;
+      if (f === -1 && et >= ETAPAS.length) return false;
+      if (f > 0 && et !== f) return false;
+      if (!q) return true;
+      return [p.casilleros?.profiles?.nombre_completo, p.casilleros?.codigo, p.tracking_code, p.tienda]
+        .some(v => (v || '').toLowerCase().includes(q));
+    });
+    $('tarjetas').innerHTML = lista.length ? lista.map(tarjeta).join('')
+      : '<p class="vacio" style="grid-column:1/-1;">No hay paquetes que coincidan.</p>';
+  }
+
+  function tarjeta(p) {
+    const et = p.etapa_actual || 1;
+    const pasos = ETAPAS.map((_, i) => `<i class="${i + 1 < et ? 'ok' : (i + 1 === et ? 'now' : '')}" title="${h(ETAPAS[i])}"></i>`).join('');
+    const accion = et < ETAPAS.length
+      ? `<button class="btn btn-primary mini" data-act="avanzar" type="button">Pasar a «${h(ETAPAS[et])}»</button>`
+      : '<div class="fin-tag"><i class="fa-solid fa-circle-check"></i> Entregado</div>';
+    const opciones = ETAPAS.map((e, i) => `<option value="${i + 1}"${et === i + 1 ? ' selected' : ''}>${i + 1}. ${h(e)}</option>`).join('');
+    return `<article class="tarj" data-id="${h(p.id)}">
+      <div class="trk">${h(p.tracking_code)}</div>
+      <div class="quien"><i class="fa-regular fa-user"></i> ${h(p.casilleros?.profiles?.nombre_completo || 'Sin cliente')} · <span style="font-family:var(--font-mono)">${h(p.casilleros?.codigo || '—')}</span></div>
+      <div class="desc">${h(p.descripcion || 'Sin descripción')}${p.tienda ? ' · ' + h(p.tienda) : ''}${p.peso_lb ? ' · ' + h(p.peso_lb) + ' lb' : ''}</div>
+      <div class="pasos">${pasos}</div>
+      <div class="estado">${h(ETAPAS[et - 1])}${p.ubicacion_actual ? ' — ' + h(p.ubicacion_actual) : ''}</div>
+      ${accion}
+      <details>
+        <summary>Editar detalles</summary>
+        <div class="field"><label>Etapa</label><select data-campo="etapa">${opciones}</select></div>
+        <div class="field"><label>Ubicación actual</label><input type="text" data-campo="ubicacion" value="${h(p.ubicacion_actual || '')}" placeholder="Ej. Bodega Chorrera"></div>
+        <div class="field"><label>Fecha estimada</label><input type="date" data-campo="fecha" value="${h(p.fecha_estimada || '')}"></div>
+        <button class="btn btn-secondary mini" data-act="guardar" type="button">Guardar cambios</button>
+      </details>
+    </article>`;
+  }
+
+  async function actualizarPaquete(id, cambios) {
+    const previo = datos.paquetes.find(p => p.id === id);
+    const { error } = await db.from('paquetes')
+      .update({ etapa_actual: cambios.etapa, ubicacion_actual: cambios.ubicacion, fecha_estimada: cambios.fecha, updated_at: new Date().toISOString() })
+      .eq('id', id);
+    if (error) { alert('No se pudo guardar: ' + error.message); return; }
+    if (previo && previo.etapa_actual !== cambios.etapa) {
+      await db.from('paquete_eventos').insert({
+        paquete_id: id, etapa: cambios.etapa, descripcion: ETAPAS[cambios.etapa - 1], ubicacion: cambios.ubicacion
+      });
+    }
+    await cargarPaquetes();
+  }
+
+  function avanzar(id) {
+    const p = datos.paquetes.find(x => x.id === id);
+    if (!p) return;
+    const sig = Math.min((p.etapa_actual || 1) + 1, ETAPAS.length);
+    return actualizarPaquete(id, { etapa: sig, ubicacion: p.ubicacion_actual || '', fecha: p.fecha_estimada || null });
+  }
+
+  function guardarEdicion(tarj) {
+    const campo = (c) => tarj.querySelector(`[data-campo="${c}"]`).value;
+    return actualizarPaquete(tarj.dataset.id, {
+      etapa: parseInt(campo('etapa'), 10),
+      ubicacion: campo('ubicacion').trim(),
+      fecha: campo('fecha') || null
+    });
+  }
+
+  async function registrarPaquete() {
+    const err = $('rErr'), ok = $('rOk');
+    err.textContent = ''; ok.textContent = '';
+    const codigo = $('rCas').value.trim();
+    const tracking = $('rTrk').value.trim();
+    if (!codigo || !tracking) { err.textContent = 'El casillero y el tracking son obligatorios.'; return; }
+
+    const { data: cas, error: e1 } = await db.from('casilleros').select('id').eq('codigo', codigo).single();
+    if (e1 || !cas) { err.textContent = 'No existe un casillero con ese código.'; return; }
+
+    const { error } = await db.from('paquetes').insert({
+      casillero_id: cas.id,
+      tracking_code: tracking,
+      descripcion: $('rDes').value.trim(),
+      tienda: $('rTie').value.trim(),
+      peso_lb: parseFloat($('rPes').value) || null,
+      fecha_estimada: $('rFec').value || null,
+      etapa_actual: 1
+    });
+    if (error) { err.textContent = error.message; return; }
+
+    ok.textContent = '✅ Paquete registrado.';
+    ['rCas', 'rTrk', 'rDes', 'rTie', 'rPes', 'rFec'].forEach(id => $(id).value = '');
+    cargarPaquetes();
+  }
+
+  /* ---------- Incidencias ---------- */
+  async function cargarIncidencias() {
+    const { data, error } = await db.from('incidencias')
+      .select('*, profiles(nombre_completo)')
+      .order('created_at', { ascending: false });
+    if (error) { console.error(error); return; }
+    datos.incidencias = data || [];
+    $('nInc').textContent = datos.incidencias.filter(i => i.estado === 'abierta').length;
+    dibujarIncidencias();
+  }
+
+  function dibujarIncidencias() {
+    const f = $('filtroInc').value;
+    const lista = datos.incidencias.filter(i => !f || i.estado === f);
+    $('listaInc').innerHTML = lista.length ? lista.map(i => `
+      <div class="inc ${h(i.estado)}" data-id="${h(i.id)}">
+        <h4>${h(i.asunto)}</h4>
+        <small>${h(i.profiles?.nombre_completo || 'Cliente')} · ${new Date(i.created_at).toLocaleDateString('es-PA')}</small>
+        <p>${h(i.mensaje)}</p>
+        <div class="est-btns">${ESTADOS.map(([v, t]) =>
+          `<button type="button" data-act="estado" data-valor="${v}" class="${i.estado === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      </div>`).join('') : '<p class="vacio">No hay incidencias en este filtro.</p>';
+  }
+
+  async function cambiarEstado(id, estado) {
+    const { error } = await db.from('incidencias').update({ estado }).eq('id', id);
+    if (error) { alert('No se pudo actualizar: ' + error.message); return; }
+    await cargarIncidencias();
+  }
+
+  /* ---------- Eventos ---------- */
+  document.addEventListener('click', (e) => {
+    const pest = e.target.closest('#pestanas button');
+    if (pest) { mostrar(pest.dataset.vista); return; }
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const tarj = btn.closest('.tarj');
+    const inc = btn.closest('.inc');
+    if (btn.dataset.act === 'avanzar') avanzar(tarj.dataset.id);
+    if (btn.dataset.act === 'guardar') guardarEdicion(tarj);
+    if (btn.dataset.act === 'estado')  cambiarEstado(inc.dataset.id, btn.dataset.valor);
+  });
+  $('btnRegistrar').addEventListener('click', registrarPaquete);
+  $('btnSalir').addEventListener('click', () => auth.logout());
+  $('buscar').addEventListener('input', dibujarPaquetes);
+  $('filtroEtapa').addEventListener('change', dibujarPaquetes);
+  $('filtroInc').addEventListener('change', dibujarIncidencias);
+  $('filtroEtapa').insertAdjacentHTML('beforeend', ETAPAS.map((e, i) => `<option value="${i + 1}">${i + 1}. ${h(e)}</option>`).join(''));
+
+  /* ---------- Arranque ---------- */
+  async function iniciar() {
+    const sesion = await auth.requireStaff();
+    if (!sesion) return;
+    if (sesion.profile.es_admin) { window.location.href = 'admin.html'; return; }
+    datos.yo = sesion.profile;
+
+    $('saludo').textContent = 'Hola, ' + ((datos.yo.nombre_completo || '').split(' ')[0] || 'equipo');
+    $('chipsPermisos').innerHTML = (datos.yo.permisos || [])
+      .map(p => `<span class="chip">${h(NOMBRES_PERMISO[p] || p)}</span>`).join('');
+
+    // Cada pestaña aparece solo si el trabajador tiene ese permiso (incluida la calculadora).
+    const visibles = [];
+    document.querySelectorAll('#pestanas button').forEach(b => {
+      const permitido = auth.tienePermiso(datos.yo, b.dataset.modulo);
+      b.style.display = permitido ? '' : 'none';
+      if (permitido) visibles.push(b.dataset.vista);
+    });
+    if (!visibles.length) { $('sinPermisos').classList.add('on'); return; }
+    mostrar(visibles[0]);
+
+    const tareas = [];
+    if (visibles.includes('paquetes'))    tareas.push(cargarPaquetes());
+    if (visibles.includes('incidencias')) tareas.push(cargarIncidencias());
+    if (visibles.includes('calculadora')) tareas.push(renderCalculadora('calcCont', { staff: true, userId: sesion.user.id }));
+    await Promise.all(tareas);
+  }
+  iniciar();
+})();
+</script>
+</body>
+</html>

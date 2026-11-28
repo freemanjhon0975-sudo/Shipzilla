@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acceso seguro | Shipzilla</title>
+  <meta name="description" content="Verificación de seguridad y restablecimiento de contraseña para Shipzilla.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="panel-integrado.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, #1a3a6b 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ─────────────────────────── */
+    .main-header {
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .brand { color: #fff !important; }
+    .claw-icon svg path { stroke: var(--amber); }
+
+    /* ── Center card wrapper ─────────────── */
+    .auth-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 60px;
+    }
+    .auth-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 36px 40px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+    }
+
+    /* ── Card header ─────────────────────── */
+    .auth-card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .auth-card-icon i { color: #fff; font-size: 22px; }
+    .auth-card h1 {
+      font: 700 22px var(--font-display);
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+    .auth-card .subtitle {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* ── QR code ─────────────────────────── */
+    #qr {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0;
+      background: #f8faff;
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    #qr img { border-radius: 8px; max-width: 180px; }
+    .qr-hint {
+      background: #fff8e1;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #5a4000;
+      margin-bottom: 16px;
+    }
+    .qr-hint strong { display: block; margin-bottom: 2px; }
+
+    /* ── Forms ───────────────────────────── */
+    .hide { display: none !important; }
+
+    .auth-field {
+      margin-bottom: 16px;
+    }
+    .auth-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+    .auth-field input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font: 500 15px var(--font-body);
+      color: var(--navy-deep);
+      background: #f8faff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .auth-field input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(11,94,215,0.12);
+      background: #fff;
+    }
+    .auth-field .field-hint {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 5px;
+    }
+
+    /* OTP code input special style */
+    input[inputmode="numeric"] {
+      text-align: center;
+      font: 700 28px var(--font-mono) !important;
+      letter-spacing: 0.3em;
+      padding: 14px !important;
+    }
+
+    /* ── Submit button ───────────────────── */
+    .auth-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--blue));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font: 700 15px var(--font-body);
+      cursor: pointer;
+      transition: opacity .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .auth-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .auth-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ── Message ─────────────────────────── */
+    #m {
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #m.err-msg {
+      background: #fff0f0;
+      border: 1px solid #fecaca;
+      color: #c0392b;
+    }
+    #m.ok-msg {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    /* ── Back link ───────────────────────── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 20px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--navy-deep); }
+
+    /* ── Steps indicator (MFA setup) ─────── */
+    .steps {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .step-dot {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--line);
+    }
+    .step-dot.active { background: var(--blue); }
+    .step-dot.done { background: #1f9d55; }
+
+    @media(max-width:480px){
+      .auth-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────── -->
+<header class="main-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <span class="claw-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 21 C6.5 15,8 10.5,5.5 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M13 22 C13.8 15,14.3 8.5,12 1.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M21.5 21 C19 15,17.5 10.5,20 3.5" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Ship<span class="rex">zilla</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" style="color:rgba(255,255,255,0.7);font-size:13px;">
+        <i class="fa-solid fa-arrow-left" style="margin-right:5px;"></i>Volver al inicio
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Main ───────────────────────────────────────────── -->
+<div class="auth-wrap">
+  <div class="auth-card">
+
+    <!-- Message box (shown when there's an error or success) -->
+    <p id="m" hidden></p>
+
+    <!-- ══ RESET PASSWORD FORM ══ -->
+    <form id="reset" class="hide" novalidate>
+      <div class="auth-card-icon">
+        <i class="fa-solid fa-lock-open"></i>
+      </div>
+      <h1>Nueva contraseña</h1>
+      <p class="subtitle">Elige una contraseña segura para tu cuenta de Shipzilla. Debe tener al menos 8 caracteres con letras y números.</p>
+
+      <div class="auth-field">
+        <label for="nueva-pass">Nueva contraseña</label>
+        <input id="nueva-pass" name="password" type="password"
+          placeholder="Mínimo 8 caracteres con letras y números"
+          required minlength="8" autocomplete="new-password">
+        <span class="field-hint">Usa letras y números. Mínimo 8 caracteres.</span>
+      </div>
+
+      <button class="auth-btn" type="submit">
+        <i class="fa-solid fa-check"></i> Guardar contraseña
+      </button>
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+      </a>
+    </form>
+
+    <!-- ══ MFA FORM (configure + verify) ══ -->
+    <form id="mfa" class="hide" novalidate>
+
+      <!-- Steps indicator -->
+      <div class="steps" id="mfaSteps">
+        <div class="step-dot active" id="mfaStep1"></div>
+        <div class="step-dot" id="mfaStep2"></div>
+      </div>
+
+      <div class="auth-card-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h1 id="mfaTitulo">Verificación en dos pasos</h1>
+      <p class="subtitle" id="mfaDesc">Abre tu app autenticadora e ingresa el código de 6 dígitos.</p>
+
+      <!-- QR (only shown when setting up for the first time) -->
+      <div id="qr" style="display:none;"></div>
+      <div class="qr-hint" id="qrHint" style="display:none;">
+        <strong><i class="fa-solid fa-mobile-screen"></i> Escanea el código QR</strong>
+        Abre Google Authenticator (u otra app TOTP), toca el botón <b>+</b> y escanea este código. Luego escribe abajo el código de 6 dígitos que aparece.
+      </div>
+
+      <div class="auth-field">
+        <label for="mfa-codigo">Código de 6 dígitos</label>
+        <input id="mfa-codigo" name="codigo"
+          inputmode="numeric" pattern="\d{6}" maxlength="6"
+          required autocomplete="one-time-code"
+          placeholder="000000">
+      </div>
+
+      <button class="auth-btn" type="submit" id="mfaBtn">
+        <i class="fa-solid fa-shield-check"></i> Verificar
+      </button>
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Cancelar y volver
+      </a>
+    </form>
+
+  </div>
+</div>
+
+<script type="module" src="auth.js?v=4"></script>
+</body>
+</html>

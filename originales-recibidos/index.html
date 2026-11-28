@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shipzilla Panamá | Tu casillero en Miami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span>Desde Panamá, puente del mundo</span>
+  <span><a href="mailto:info.shipzilla@gmail.com">info.shipzilla@gmail.com</a> · <a href="tel:+5073452944">+507 345-2944</a> · <a href="https://wa.me/50764191059">WhatsApp +507 6419-1059</a> · Lun-Vie 9am-7pm · Sáb 9am-5pm</span>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#inicio"><i class="fa-solid fa-box-open"></i> Shipzilla</a>
+  <button class="burger" id="burger" aria-label="Menú"><i class="fa-solid fa-bars"></i></button>
+  <nav id="menu">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#crearCasillero">Crear casillero</a>
+    <a href="#trackzilla">Rastrear</a>
+    <a href="#servicios">Servicios</a>
+    <a href="panel.html">Mi panel</a>
+    <a href="#" class="btn btn-sm" data-open="modalAuth">Iniciar sesión</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">+10 años de experiencia</span>
+      <h1>Compra en USA, recíbelo en Panamá sin complicarte.</h1>
+      <p>Shipzilla te da una dirección propia en Miami. Tú compras en tus tiendas favoritas y nosotros clasificamos, empacamos y traemos tu paquete hasta la puerta, con tracking claro en cada paso.</p>
+      <ul class="chips">
+        <li><i class="fa-solid fa-house"></i> Nueva sede con casita propia</li>
+        <li><i class="fa-solid fa-gift"></i> Apertura de casillero gratis</li>
+        <li><i class="fa-solid fa-face-smile"></i> 99% de clientes satisfechos</li>
+      </ul>
+      <div class="cta">
+        <a href="#crearCasillero" class="btn">Crear mi casillero</a>
+        <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="wrap">
+    <h2>3 pasos y listo</h2>
+    <div class="grid3">
+      <article class="card"><span class="num">1</span><h3>Regístrate</h3><p>Llena tus datos y recibe tu dirección en Miami en segundos.</p></article>
+      <article class="card"><span class="num">2</span><h3>Compra y envía</h3><p>Usa esa dirección al pagar en Amazon, Shein, AliExpress y más.</p></article>
+      <article class="card"><span class="num">3</span><h3>Rastrea y retira</h3><p>Sigue tu paquete con Trackzilla y recógelo en tu sucursal.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap sede">
+    <div>
+      <span class="eyebrow">Nuestra sede</span>
+      <h2>Visítanos en La Chorrera</h2>
+      <p>Con casita propia, lista para recibirte y entregarte tus paquetes en persona.</p>
+    </div>
+    <iframe title="Mapa Shipzilla" loading="lazy" src="https://www.google.com/maps?q=Shipzilla+Panama+La+Chorrera&output=embed"></iframe>
+  </section>
+
+  <section id="crearCasillero" class="alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Crea tu casillero</span>
+      <h2>4 pasos guiados, sin adivinar nada</h2>
+      <p class="muted">Te vamos indicando qué sigue. Puedes ir hacia atrás en cualquier momento para corregir algo.</p>
+
+      <ol class="progress" id="progress">
+        <li class="on">Términos</li><li>Tus datos</li><li>Sucursal</li><li>Tu casillero</li>
+      </ol>
+
+      <div class="panel step active" data-step="1">
+        <h3>Crea tu casillero con ZillaBot</h3>
+        <p>Regístrate en minutos y ten tu dirección de Miami lista para comprar.</p>
+        <p class="note">Este es un servicio real de envíos: confirma que aceptas las condiciones de uso.</p>
+        <label class="check"><input type="checkbox" id="chkTerms"> He leído y acepto los <a href="#" data-open="modalTerms">términos y condiciones</a> de Shipzilla, incluyendo las restricciones de artículos prohibidos y el proceso de entrega.</label>
+        <div class="actions"><button class="btn" id="to2" disabled>Siguiente</button></div>
+      </div>
+
+      <div class="panel step" data-step="2">
+        <h3>Tus datos de contacto</h3>
+        <p class="muted">Los usamos únicamente para identificar tu casillero y avisarte cuando llegue un paquete.</p>
+        <p class="note">Recuerda no poner "ZILLA" en tu nombre.</p>
+        <div class="field"><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name"><small class="err">Escribe tu nombre completo.</small></div>
+        <div class="field"><label for="correo">Correo electrónico</label><input id="correo" type="email" autocomplete="email"><small class="err">Ingresa un correo válido.</small></div>
+        <div class="field"><label for="telefono">Teléfono / WhatsApp</label><input id="telefono" type="tel" autocomplete="tel"><small class="err">Ingresa un teléfono válido.</small></div>
+        <div class="field"><label for="cedula">Cédula</label><input id="cedula"><small class="err">Ingresa tu número de cédula.</small></div>
+        <div class="actions"><button class="btn btn-ghost" data-back>Atrás</button><button class="btn" id="to3">Siguiente</button></div>
+      </div>
+
+      <div class="panel step" data-step="3">
+        <h3>¿Dónde retirarás tus paquetes?</h3>
+        <p class="muted">Elige la sucursal más cercana. Podrás cambiarla después escribiéndonos por WhatsApp.</p>
+        <div class="branches" id="branches">
+          <button type="button" data-branch="Shipzilla Central"><b>Shipzilla Central</b><span>Chorrera, autopista</span></button>
+          <button type="button" data-branch="Douce Dance Academie"><b>Douce Dance Academie</b><span>Chorrera, centro</span></button>
+          <button type="button" data-branch="Oniblack Tattoo Studio"><b>Oniblack Tattoo Studio</b><span>Panamá, Vía Argentina</span></button>
+          <button type="button" data-branch="International Medical Services"><b>International Medical Services</b><span>Alto Boquete, Chiriquí</span></button>
+        </div>
+        <small class="err" id="branchErr">Selecciona una sucursal para continuar.</small>
+        <div class="actions"><button class="btn btn-ghost" data-back>Atrás</button><button class="btn" id="to4">Revisar y generar</button></div>
+      </div>
+
+      <div class="panel step result" data-step="4">
+        <h3><i class="fa-solid fa-circle-check"></i> ¡Tu casillero está listo!</h3>
+        <p>Usa exactamente esta dirección al pagar en cualquier tienda de Estados Unidos.</p>
+        <div class="addr">
+          <small>Casillero a nombre de</small>
+          <strong id="outNombre">—</strong>
+          <b>1970 NW 82 Ave</b>
+          <span>Miami, Florida</span>
+          <span>33126-1049</span>
+          <span>Tel. 305-597-8913</span>
+          <span class="code">Código: <b id="outCodigo">—</b></span>
+        </div>
+        <div class="actions wrapx">
+          <button class="btn" id="btnCopiar"><i class="fa-regular fa-copy"></i> Copiar dirección</button>
+          <button class="btn btn-wa" id="btnWhats"><i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp</button>
+          <button class="btn btn-ghost" id="btnImagen"><i class="fa-regular fa-image"></i> Guardar como imagen</button>
+        </div>
+        <p class="ok" id="copyMsg" hidden>Dirección copiada al portapapeles.</p>
+        <div class="actions"><button class="btn btn-ghost" id="btnCorregir">Corregir datos</button><a class="btn btn-link" href="#ejemplos">Ver ejemplos por tienda</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ejemplos" class="wrap narrow">
+    <span class="eyebrow">Guía por tienda</span>
+    <h2>Así se ve tu dirección al pagar</h2>
+    <p class="muted">Elige la tienda donde vas a comprar y te mostramos qué escribir en cada campo.</p>
+    <div class="tabs" id="storeTabs"></div>
+    <dl class="fields" id="storeFields"></dl>
+  </section>
+
+  <section id="trackzilla" class="alt">
+    <div class="wrap narrow">
+      <span class="eyebrow">Trazabilidad</span>
+      <h2>Trackzilla: sigue tu paquete paso a paso</h2>
+      <p class="muted">Ingresa tu código de casillero o número de tracking Shipzilla para ver el recorrido completo, desde que llega a Miami hasta que lo retiras.</p>
+      <div class="trackbox">
+        <input id="trackInput" placeholder="Ej: SZ-2026-0031" aria-label="Código de rastreo">
+        <button class="btn" id="trackBtn"><i class="fa-solid fa-magnifying-glass"></i> Rastrear</button>
+      </div>
+      <p class="muted">Prueba con: <code data-ex>SZ-2026-0031</code> <code data-ex>SZ-2026-0044</code> <code data-ex>SZ-2026-0102</code></p>
+      <p class="err show" id="trackErr" hidden>No encontramos ese código en Shipzilla. Verifica que esté bien escrito, o si es una guía de DHL/UPS/USPS/FedEx, rastréala directamente con la naviera abajo.</p>
+      <div class="panel" id="trackRes" hidden>
+        <h4>Paquete <span id="trkCode"></span></h4>
+        <p>Estado: <strong id="trkState" class="pill"></strong></p>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+      <div class="carriers">
+        <a href="https://www.dhl.com/us-en/home/tracking.html" target="_blank" rel="noopener">DHL</a>
+        <a href="https://www.ups.com/track" target="_blank" rel="noopener">UPS</a>
+        <a href="https://tools.usps.com/go/TrackConfirmAction_input" target="_blank" rel="noopener">USPS</a>
+        <a href="https://www.fedex.com/en-us/tracking.html" target="_blank" rel="noopener">FedEx</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <span class="eyebrow">Zilla tips</span>
+    <h2>Saca más provecho a tu casillero</h2>
+    <div class="grid3">
+      <article class="card"><h3>Usa siempre tu código</h3><p>Inclúyelo en el campo de dirección 2 (apt/suite) para identificar tu paquete al instante.</p></article>
+      <article class="card"><h3>Activa tus notificaciones</h3><p>Te avisamos por WhatsApp cuando tu paquete llega a bodega y cuando está listo para retiro.</p></article>
+      <article class="card"><h3>Revisa Trackzilla seguido</h3><p>El estado se actualiza en cada etapa del envío, así nunca pierdes el rastro de tu compra.</p></article>
+    </div>
+  </section>
+
+  <section id="servicios" class="alt">
+    <div class="wrap">
+      <span class="eyebrow">Qué hacemos</span>
+      <h2>Servicios Shipzilla</h2>
+      <div class="grid3">
+        <article class="card"><i class="fa-solid fa-truck-fast"></i><h3>Logística completa</h3><p>Coordinamos cada paso de tu envío, desde el origen hasta tu destino final en Panamá.</p></article>
+        <article class="card"><i class="fa-solid fa-box-archive"></i><h3>Apertura de casillero</h3><p>Gratis y sin complicaciones. Recibe tus compras en USA y nosotros te las traemos.</p></article>
+        <article class="card"><i class="fa-solid fa-boxes-packing"></i><h3>Envío y recepción</h3><p>Gestión rápida y segura, con notificación al recibir y opción de retiro o entrega a domicilio.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="wa-float" href="https://wa.me/50764191059" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><b class="logo"><i class="fa-solid fa-box-open"></i> Shipzilla</b><p>Conectamos tu mundo con confianza y velocidad.</p></div>
+    <div><h4>Contáctanos</h4><p>Panamá Oeste, Chorrera, Barrio Colón, Calle T Este, oficina 5462</p><p>+507 345-2944 · WhatsApp +507 6419-1059</p><p>info.shipzilla@gmail.com</p></div>
+    <div><h4>Accesos rápidos</h4><p><a href="#crearCasillero">Crear casillero</a></p><p><a href="#trackzilla">Rastrear paquete</a></p><p><a href="#servicios">Servicios</a></p></div>
+  </div>
+  <p class="copy">© 2026 Shipzilla. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Modales -->
+<div class="modal" id="modalTerms" role="dialog" aria-modal="true">
+  <div class="box">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <h2>Términos y condiciones Shipzilla</h2>
+    <div class="scroll">
+      <p><b>1. Servicio.</b> Shipzilla provee una dirección postal de uso exclusivo en Miami, Florida; recibe, clasifica y transporta tus compras por vía aérea, marítima y terrestre hacia Panamá, incluyendo los trámites para liberar la carga.</p>
+      <p><b>2. Costos y pago.</b> El cliente autoriza cargar a su cuenta el flete según tarifas vigentes y, si lo solicita, el envío a domicilio.</p>
+      <p><b>3. Autorizaciones.</b> El cliente autoriza recibir correo y mercancía a su nombre y realizar los trámites postales o aduaneros necesarios.</p>
+      <p><b>4. Responsabilidad del cliente.</b> No se permiten sustancias o artículos ilegales o restringidos (drogas, efectivo, explosivos, armas, animales vivos, perecederos, material pornográfico, entre otros). Shipzilla no responde por mercancía confiscada por aduanas.</p>
+      <p><b>5. Flete.</b> La tarifa se aplica según el peso real en libras.</p>
+      <p><b>6. Despacho.</b> Los productos recibidos en Miami se despachan a la dirección local del cliente.</p>
+      <p><b>7. Entrega.</b> Plazo promedio de 3 a 7 días hábiles desde la llegada a Miami. Se realizan hasta 3 intentos de entrega; luego el paquete queda retenido 30 días en La Chorrera y después se considera abandonado.</p>
+      <p><b>8. Indemnización.</b> El cliente responde por reclamos o multas derivadas del contenido de su envío.</p>
+      <p><b>9. Cancelación.</b> Se gestiona por info.shipzilla@gmail.com o WhatsApp +507 6419-1059.</p>
+      <p><b>10. Otros servicios.</b> Retiro en la sede o entrega a domicilio con costo adicional según distancia.</p>
+    </div>
+    <button class="btn" id="acceptTerms">Aceptar y continuar</button>
+  </div>
+</div>
+
+<div class="modal" id="modalImg" role="dialog" aria-modal="true">
+  <div class="box center">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <h2>Tu casillero en imagen</h2>
+    <img id="cardImg" alt="Tarjeta de tu casillero Shipzilla">
+    <div class="actions wrapx"><a class="btn" id="dlImg" download="casillero-shipzilla.png">Guardar en el dispositivo</a><button class="btn btn-ghost" id="shareImg">Compartir</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modalAuth" role="dialog" aria-modal="true">
+  <div class="box">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <h2>Mi cuenta Shipzilla</h2>
+    <div class="tabs"><button class="on" data-auth="login">Iniciar sesión</button><button data-auth="signup">Crear cuenta</button></div>
+    <div class="field" data-for="signup" hidden><label for="aNombre">Nombre completo</label><input id="aNombre"></div>
+    <div class="field"><label for="aCorreo">Correo electrónico</label><input id="aCorreo" type="email"></div>
+    <div class="field" data-for="signup" hidden><label for="aTel">Teléfono / WhatsApp</label><input id="aTel" type="tel"></div>
+    <div class="field"><label for="aPass">Contraseña</label><input id="aPass" type="password"></div>
+    <p class="err show" id="authMsg" hidden></p>
+    <button class="btn" id="authSubmit">Entrar</button>
+    <p class="note" data-for="signup" hidden>Al crear tu cuenta generamos automáticamente tu casillero en Miami.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+</body>
+</html>

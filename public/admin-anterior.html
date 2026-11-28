@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel administrativo</title><link rel="stylesheet" href="estilos.css"></head>
+<body><div class="wrap"><div class="card" style="display:flex;justify-content:space-between;align-items:center">
+<b id="yo">…</b><button class="sec" id="salir">Salir</button></div>
+<div class="tabs card" id="tabs"></div><p id="m" class="msg" hidden></p>
+<section id="paquetes" class="card hide"><form id="fp" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+ <input name="codigo" placeholder="Código" required><input name="casillero" placeholder="Casillero"><input name="tienda" placeholder="Tienda">
+ <input name="descripcion" placeholder="Descripción"><input name="ubicacion" placeholder="Ubicación"><button>Registrar</button></form><div id="tp"></div></section>
+<section id="incidencias" class="card hide"><div id="ti"></div></section>
+<section id="clientes" class="card hide"><input id="bc" placeholder="Buscar por nombre, cédula, correo o casillero"><div id="tc"></div></section>
+<section id="trabajadores" class="card hide"><form id="ft"><input name="email" type="email" placeholder="Correo del usuario" required>
+ <label><input type="checkbox" name="p" value="paquetes" style="width:auto"> Paquetes</label>
+ <label><input type="checkbox" name="p" value="incidencias" style="width:auto"> Incidencias</label>
+ <label><input type="checkbox" name="p" value="clientes" style="width:auto"> Clientes</label><br><button>Dar acceso de trabajador</button></form><div id="tt"></div></section>
+<section id="auditoria" class="card hide"><div id="ta"></div></section>
+</div><script type="module" src="admin.js"></script></body></html>

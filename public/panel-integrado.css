@@ -1,0 +1,12 @@
+/* Alias de estilos para los paneles recibidos y su calculadora. */
+:root{--navy-deep:var(--dark);--blue-dark:var(--dark);--amber:#f0b400;--line:#d3dcec;--ink-soft:var(--muted);--font-body:'Work Sans',Arial,sans-serif;--font-display:'Fredoka',Arial,sans-serif;--font-mono:'Space Mono',monospace}
+body{font-family:var(--font-body)}
+.main-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{min-height:66px;padding:10px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;font-family:var(--font-display);font-size:24px;color:var(--navy-deep);gap:6px}.claw-icon svg{stroke:var(--blue)}.main-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.row-2 .field{min-width:0}
+.auth-error{color:var(--err)}.auth-ok{color:var(--ok)}.hint{color:var(--ink-soft);font-size:13px}.btn-secondary{background:var(--light);color:var(--blue)}
+.dash-card{margin-bottom:22px;padding:20px 0;border-bottom:1px solid var(--line)}.dash-card-head{margin-bottom:14px}.auth-tabs{display:flex;gap:8px}.auth-tab{border:1px solid var(--line);padding:8px 18px;background:#fff;border-radius:8px;cursor:pointer;font:inherit}.auth-tab.active{background:var(--blue);color:#fff}
+.admin-table{width:100%;border-collapse:collapse}.admin-table td{padding:8px 4px;border-bottom:1px solid var(--line)}.paquete-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.paquete-item strong,.paquete-item span{display:block}
+.work .box{display:block;max-width:none;max-height:none}.work .scroll{overflow-x:auto;overflow-y:visible}.perm-grid input,input[type=checkbox]{width:16px;min-width:16px;height:16px;padding:0}.cards{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr))}
+@media(max-width:600px){.row-2{grid-template-columns:1fr;gap:0}.header-inner{padding:10px 12px}.main-nav{gap:8px}.brand{font-size:22px}.main-nav .btn{padding:7px 12px}.paquete-item{flex-wrap:wrap}}
