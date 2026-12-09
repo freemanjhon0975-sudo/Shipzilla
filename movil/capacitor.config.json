@@ -3,7 +3,19 @@
   "appName": "Shipzilla",
   "webDir": "www",
   "server": {
-    "url": "http://192.168.56.1:8080",
-    "cleartext": true
+    "androidScheme": "http",
+    "cleartext": true,
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "192.168.*.*",
+      "10.*.*.*",
+      "172.*.*.*",
+      "localhost",
+      "*.railway.app",
+      "*.up.railway.app"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true
   }
 }

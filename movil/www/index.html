@@ -1,1 +1,330 @@
-<html></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shipzilla Móvil</title>
+  <style>
+    :root {
+      --navy: #0a2a5e;
+      --navy-deep: #071b3d;
+      --blue: #0b5ed7;
+      --amber: #f5b82e;
+      --ink: #1c2333;
+      --muted: #5b6578;
+      --line: #dbe3f0;
+      --ok: #188a4a;
+      --err: #c0392b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 55%, var(--blue) 100%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .35);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--blue));
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+    .brand h1 span { color: var(--blue); }
+    .brand small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .status {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      background: #eef4ff;
+      color: var(--navy);
+      border: 1px solid #cfe0ff;
+    }
+    .status.ok { background: #effaf3; color: var(--ok); border-color: #bce8cb; }
+    .status.err { background: #fff2f2; color: var(--err); border-color: #f8c9c9; }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--navy-deep);
+      background: #f8faff;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(11, 94, 215, .14);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy-deep), var(--blue));
+      margin-top: 4px;
+    }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .preset-btn {
+      border: 1.5px solid var(--line);
+      background: #f8faff;
+      color: var(--navy-deep);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .preset-btn small {
+      display: block;
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cancel-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: #fff4d6;
+      color: #5a4000;
+      border: 1px solid #f5d378;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .tips {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tips code {
+      background: #f1f5fb;
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--navy-deep);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 21 C6.5 15,8 10.5,5.5 3.5" stroke="#f5b82e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M13 22 C13.8 15,14.3 8.5,12 1.5" stroke="#f5b82e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M21.5 21 C19 15,17.5 10.5,20 3.5" stroke="#f5b82e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Ship<span>zilla</span></h1>
+        <small>Conexión local con Docker</small>
+      </div>
+    </div>
+
+    <div id="status" class="status">Ingresa la IP de tu PC con Docker o elige una opción.</div>
+
+    <form id="connForm" novalidate>
+      <div class="field">
+        <label for="serverInput">IP o dirección del servidor</label>
+        <input id="serverInput" type="text" placeholder="192.168.0.18" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <p class="hint">Puedes escribir solo la IP (ej. <code>192.168.0.23</code>) y se usará el puerto <code>:8080</code> automáticamente, o pegar una URL completa.</p>
+      </div>
+      <button id="connectBtn" class="btn" type="submit">Conectar a Shipzilla</button>
+    </form>
+
+    <button id="cancelAutoBtn" class="cancel-btn" type="button">Cambiar IP antes de entrar</button>
+
+    <div class="presets">
+      <button type="button" class="preset-btn" data-url="http://192.168.0.18:8080">
+        Red Wi-Fi PC
+        <small>192.168.0.18:8080</small>
+      </button>
+      <button type="button" class="preset-btn" data-url="http://10.0.2.2:8080">
+        Emulador Studio
+        <small>10.0.2.2:8080</small>
+      </button>
+    </div>
+
+    <div class="tips">
+      <strong>Para presentar en otra red:</strong><br>
+      1. Ejecuta <code>ipconfig</code> en tu PC para ver tu IPv4.<br>
+      2. Conecta el celular al mismo Wi-Fi.<br>
+      3. Escribe esa nueva IP aquí arriba (no necesitas recompilar la app).
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'shipzilla_server_url';
+      const ATTEMPT_KEY = 'shipzilla_attempting_url';
+      const DEFAULT_LAN = 'http://192.168.0.18:8080';
+
+      const statusEl = document.getElementById('status');
+      const form = document.getElementById('connForm');
+      const input = document.getElementById('serverInput');
+      const connectBtn = document.getElementById('connectBtn');
+      const cancelBtn = document.getElementById('cancelAutoBtn');
+
+      let autoTimer = null;
+
+      function setStatus(text, type) {
+        statusEl.textContent = text;
+        statusEl.className = 'status' + (type ? ' ' + type : '');
+      }
+
+      function normalizeUrl(raw) {
+        let value = String(raw || '').trim();
+        if (!value) return '';
+        if (!/^https?:\/\//i.test(value)) {
+          value = 'http://' + value;
+        }
+        try {
+          const parsed = new URL(value);
+          if (!parsed.port && parsed.protocol === 'http:') {
+            parsed.port = '8080';
+          }
+          return parsed.origin;
+        } catch {
+          return '';
+        }
+      }
+
+      function goToServer(rawUrl) {
+        const url = normalizeUrl(rawUrl);
+        if (!url) {
+          setStatus('Escribe una IP o URL válida (ej. 192.168.0.23).', 'err');
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY, url);
+        sessionStorage.setItem(ATTEMPT_KEY, url);
+        connectBtn.disabled = true;
+        setStatus('Abriendo ' + url + '…', 'ok');
+        window.location.replace(url + '/index.html');
+      }
+
+      cancelBtn.addEventListener('click', () => {
+        if (autoTimer) {
+          clearTimeout(autoTimer);
+          autoTimer = null;
+        }
+        cancelBtn.style.display = 'none';
+        connectBtn.disabled = false;
+        setStatus('Ingresa la nueva IP de tu PC y pulsa Conectar.');
+        input.focus();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (autoTimer) {
+          clearTimeout(autoTimer);
+          autoTimer = null;
+        }
+        cancelBtn.style.display = 'none';
+        goToServer(input.value);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (autoTimer) {
+            clearTimeout(autoTimer);
+            autoTimer = null;
+          }
+          cancelBtn.style.display = 'none';
+          const url = btn.getAttribute('data-url');
+          input.value = url;
+          goToServer(url);
+        });
+      });
+
+      const failedUrl = sessionStorage.getItem(ATTEMPT_KEY);
+      if (failedUrl) {
+        sessionStorage.removeItem(ATTEMPT_KEY);
+        input.value = failedUrl;
+        setStatus(
+          'No se pudo abrir ' + failedUrl + '. Verifica que Docker esté corriendo, la IP sea correcta y estén en la misma red.',
+          'err'
+        );
+        return;
+      }
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      input.value = saved || DEFAULT_LAN;
+
+      if (saved) {
+        cancelBtn.style.display = 'block';
+        setStatus('Conectando a ' + saved + '…');
+        autoTimer = setTimeout(() => {
+          goToServer(saved);
+        }, 900);
+      }
+    })();
+  </script>
+</body>
+</html>
